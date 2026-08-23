@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Ridgeline Ops</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232E5C8A' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11.5 12 4l9 7.5'/%3E%3Cpath d='M5 10v9h14v-9'/%3E%3Cpath d='M9 19v-6h6v6'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap"
+  rel="stylesheet"
+/>
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ============================== AUTH SCREEN ============================== -->
+  <div id="authScreen" class="auth-screen" hidden>
+    <div class="auth-card">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9h14v-9"/><path d="M9 19v-6h6v6"/></svg>
+        </div>
+        <div class="brand-text"><strong>Ridgeline Ops</strong><span>Remote job control</span></div>
+      </div>
+
+      <div id="notConfiguredNotice" class="auth-notice" hidden>
+        <p>This app isn't connected to a database yet. See <code>README.md</code> for setup steps.</p>
+      </div>
+
+      <form id="signInForm" class="auth-form">
+        <div class="field">
+          <label for="signInEmail">Email</label>
+          <input type="email" id="signInEmail" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label for="signInPassword">Password</label>
+          <input type="password" id="signInPassword" autocomplete="current-password" required />
+        </div>
+        <div class="auth-error" id="signInError" hidden></div>
+        <button type="submit" class="btn btn-primary" id="signInSubmit">Sign in</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="forgotPasswordBtn">Forgot password?</button>
+      </form>
+
+      <form id="resetForm" class="auth-form" hidden>
+        <p class="hint">Enter the email you were invited with, and we'll send a reset link.</p>
+        <div class="field">
+          <label for="resetEmail">Email</label>
+          <input type="email" id="resetEmail" autocomplete="username" required />
+        </div>
+        <div class="auth-error" id="resetError" hidden></div>
+        <div class="auth-success" id="resetSuccess" hidden>Check your email for a reset link.</div>
+        <button type="submit" class="btn btn-primary" id="resetSubmit">Send reset link</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="backToSignIn">Back to sign in</button>
+      </form>
+
+      <form id="setPasswordForm" class="auth-form" hidden>
+        <p class="hint">Welcome! Set a password for your account to finish signing in.</p>
+        <div class="field">
+          <label for="newPassword">New password</label>
+          <input type="password" id="newPassword" autocomplete="new-password" minlength="8" required />
+        </div>
+        <div class="auth-error" id="setPasswordError" hidden></div>
+        <button type="submit" class="btn btn-primary" id="setPasswordSubmit">Set password &amp; continue</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================== APP SHELL ============================== -->
+  <div id="app" data-tab="dashboard" hidden>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9h14v-9"/><path d="M9 19v-6h6v6"/></svg>
+        </div>
+        <div class="brand-text"><strong>Ridgeline Ops</strong><span>Remote job control</span></div>
+      </div>
+      <nav class="nav">
+        <button class="nav-btn" data-tab="dashboard" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          Dashboard
+        </button>
+        <button class="nav-btn" data-tab="pipeline" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M7 12h13M11 18h9"/></svg>
+          Bid Pipeline
+          <span class="nav-count" data-count="pipeline">0</span>
+        </button>
+        <button class="nav-btn" data-tab="comms" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Communications
+          <span class="nav-count" data-count="comms">0</span>
+        </button>
+        <button class="nav-btn" data-tab="payments" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+          Payments
+          <span class="nav-count" data-count="payments">0</span>
+        </button>
+        <button class="nav-btn" data-tab="reviews" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          Reviews
+          <span class="nav-count" data-count="reviews">0</span>
+        </button>
+        <button class="nav-btn" data-tab="progress" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3v3h6V3M9 12l2 2 4-4"/></svg>
+          Job Progress
+          <span class="nav-count" data-count="progress">0</span>
+        </button>
+        <button class="nav-btn" data-tab="photos" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2Z"/><circle cx="12" cy="13" r="4"/></svg>
+          Jobsite Photos
+          <span class="nav-count" data-count="photos">0</span>
+        </button>
+        <button class="nav-btn" data-tab="settings" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </button>
+      </nav>
+      <div class="sidebar-foot">
+        <div id="sidebarUser">&nbsp;</div>
+        <button class="btn btn-ghost btn-sm" id="signOutBtn" type="button" style="margin-top:8px;">Sign out</button>
+      </div>
+    </aside>
+
+    <main>
+      <div class="banner" id="statusBanner" hidden></div>
+
+      <div class="topbar">
+        <div>
+          <h1 id="viewTitle">Dashboard</h1>
+          <div class="sub" id="viewSub">Everything that needs your attention today</div>
+        </div>
+        <div class="topbar-spacer"></div>
+        <div class="search-wrap" id="searchWrap" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="searchBox" placeholder="Search by name or address&hellip;" />
+        </div>
+        <button class="btn btn-primary" id="addJobBtn" type="button" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          New Bid
+        </button>
+      </div>
+
+      <div class="content" id="viewContent">
+        <div class="empty-state"><p>Loading&hellip;</p></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/vendor/supabase.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
